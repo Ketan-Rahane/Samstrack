@@ -1,25 +1,22 @@
 # Samstrack - Complete Attendance Management System
 
-A full-stack student attendance management system with React frontend and multiple backend options (Python Django & Java Spring Boot).
+A full-stack student attendance management system with React frontend and Python Django backend.
 
 ## 🏗️ Project Structure
 
 ```
 samstrack/
-├── frontend/                    # React.js Frontend
-│   ├── src/
-│   │   ├── components/         # React Components
-│   │   ├── App.jsx            # Main App Component
-│   │   └── main.jsx           # Entry Point
-│   ├── package.json
-│   └── README.md
+├── src/                        # React.js Frontend
+│   ├── components/            # React Components
+│   ├── App.jsx               # Main App Component
+│   └── main.jsx              # Entry Point
 ├── backend/
-│   ├── python-api/            # Django REST API
-│   │   └── attendance_project/
-│   └── java-api/              # Spring Boot API
-│       └── SAMSTRACK_API/
+│   └── python-api/           # Django REST API
+│       └── attendance_project/
+├── package.json
+├── README.md
 ├── SAMSTRACK_API.postman_collection.json
-└── PROJECT_README.md          # This file
+└── PROJECT_README.md         # This file
 ```
 
 ## 🚀 Quick Start
@@ -33,19 +30,12 @@ npm install
 npm run dev
 ```
 
-### Backend Setup (Choose One)
+### Backend Setup
 
-#### Option 1: Python Django API
 ```bash
 cd backend/python-api/attendance_project
 pip install -r requirements.txt
 python manage.py runserver 0.0.0.0:8091
-```
-
-#### Option 2: Java Spring Boot API
-```bash
-cd backend/java-api/SAMSTRACK_API
-./mvnw spring-boot:run
 ```
 
 ## 📋 Features
@@ -63,10 +53,9 @@ cd backend/java-api/SAMSTRACK_API
 - Tailwind CSS
 - React Router
 
-**Backend Options:**
+**Backend:**
 - Python: Django REST Framework
-- Java: Spring Boot + JPA
-- Database: SQLite/PostgreSQL
+- Database: SQLite
 
 ## 📡 API Endpoints
 
