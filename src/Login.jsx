@@ -18,23 +18,33 @@ function Login() {
     setLoading(true);
     try {
       // Replace with your actual API endpoint
-      const response = await fetch("http://localhost:8091/user/login-user", {
+      const response = await fetch("http://localhost:8091/user/login-user/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(loginRequest),
       });
-      const user = await response.json();
-      if (user && user.username) {
-        localStorage.setItem("username", user.username);
-        localStorage.setItem("role", user.role);
-        if (user.role === "admin") {
-          navigate("/admin-dashboard");
-        } else if (user.role === "faculty") {
-          navigate("/faculty-dashboard");
+      
+      console.log('Response status:', response.status);
+      
+      if (response.ok) {
+        const user = await response.json();
+        console.log('Backend response:', user);
+        if (user && user.username) {
+          localStorage.setItem("username", user.username);
+          localStorage.setItem("role", user.role);
+          if (user.role === "admin") {
+            navigate("/admin-dashboard");
+          } else if (user.role === "faculty") {
+            navigate("/faculty-dashboard");
+          } else {
+            navigate("/");
+          }
         } else {
-          navigate("/");
+          setError("Invalid username or password");
         }
       } else {
+        const errorText = await response.text();
+        console.log('Backend error:', errorText);
         setError("Invalid username or password");
       }
     } catch (err) {
@@ -82,6 +92,17 @@ function Login() {
         >
           {loading ? "Logging in..." : "Login"}
         </button>
+        
+        <div className="text-center">
+          <span className="text-sm text-gray-600">Don't have an account? </span>
+          <button
+            type="button"
+            onClick={() => navigate("/add-user")}
+            className="text-blue-600 text-sm font-medium hover:underline"
+          >
+            Register Here
+          </button>
+        </div>
       </form>
     </div>
   );

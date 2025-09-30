@@ -25,9 +25,12 @@ function AllUser() {
     }
 
     fetch(
-      `http://localhost:8091/user/delete-user-by-username?username=${username}`,
+      `http://localhost:8091/user/delete-user-by-username/?username=${username}`,
       {
         method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
       }
     )
       .then(async (res) => {
@@ -36,12 +39,14 @@ function AllUser() {
           fetchUsers();
         } else {
           const errorText = await res.text();
-          alert(`Failed to delete user. Reason: ${errorText}`);
+          console.error('Delete error:', errorText);
+          alert(`Failed to delete user. Status: ${res.status}`);
         }
       })
-      .catch((err) =>
-        alert("Error deleting user. Possibly associated with other records.")
-      );
+      .catch((err) => {
+        console.error('Delete error:', err);
+        alert("Network error while deleting user.");
+      });
   };
 
 
